@@ -498,7 +498,7 @@ func TestChatWakeupRetriesAFailedReport(t *testing.T) {
 func TestChatWakeupOutlivingItsConversationIsDropped(t *testing.T) {
 	f := newChatWakeupFixture(t)
 	w := f.create(t, ChatWakeupInput{AfterSeconds: 60})
-	f.fx.Exec(t, "DELETE FROM chat_session WHERE id = $1", f.session)
+	f.fx.Exec(t, testutil.DeleteChatSessionByID, f.session)
 	f.at(f.clock.Add(2 * time.Minute))
 	if err := f.svc.process(context.Background(), w.ID); err != nil {
 		t.Fatalf("process: %v", err)

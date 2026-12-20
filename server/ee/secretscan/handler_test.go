@@ -407,7 +407,7 @@ func renderMarkdown(t *testing.T, src string) string {
 func TestQuestionCardAutoAndManualRedactCleanStructuredFields(t *testing.T) {
 	e := newEnv(t)
 	e.fx.Cleanup(t, `DELETE FROM agent_task_queue WHERE issue_id = $1`, e.issueID)
-	e.fx.Cleanup(t, `DELETE FROM agent WHERE workspace_id = $1`, e.workspaceID)
+	e.fx.Cleanup(t, testutil.DeleteAgentsWhere("workspace_id = $1"), e.workspaceID)
 	e.fx.Cleanup(t, `DELETE FROM agent_runtime WHERE workspace_id = $1`, e.workspaceID)
 
 	rtID := e.fx.Runtime(t, "rt-q")
@@ -505,7 +505,7 @@ func TestQuestionAnswerAndQuickActionCommentsAreScanned(t *testing.T) {
 	e := newEnv(t)
 	e.fx.Cleanup(t, `DELETE FROM quick_action WHERE workspace_id = $1`, e.workspaceID)
 	e.fx.Cleanup(t, `DELETE FROM agent_task_queue WHERE issue_id = $1`, e.issueID)
-	e.fx.Cleanup(t, `DELETE FROM agent WHERE workspace_id = $1`, e.workspaceID)
+	e.fx.Cleanup(t, testutil.DeleteAgentsWhere("workspace_id = $1"), e.workspaceID)
 	e.fx.Cleanup(t, `DELETE FROM agent_runtime WHERE workspace_id = $1`, e.workspaceID)
 
 	rtID := e.fx.Runtime(t, "rt")
